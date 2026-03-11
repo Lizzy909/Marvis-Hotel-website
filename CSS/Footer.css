@@ -1,0 +1,113 @@
+.footer {
+  background: #ffffff; /* cream background */
+  color: #292624; /* dark brown text */
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer a {
+  color: #181614; /* warm light brown */
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #5a3e21; /* darker brown on hover */
+}
+
+.footer-top {
+  padding: 60px 10%;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #0d0d0c; /* warm brown headings */
+  position: relative;
+}
+
+.footer-col h3 span {
+  color: #5a3e21; /* slightly darker accent */
+}
+
+.footer-col p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #141313; /* softer brown for text */
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.footer-col input[type="email"] {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 50px;
+  border: 1px solid #131211; /* soft cream border */
+  outline: none;
+  background: #fff; /* input background white */
+}
+
+.footer-col button {
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  background: #000000; /* light brown button */
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-col button:hover {
+  background: #171616; /* darker brown on hover */
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #d6c8b2; /* soft cream circle */
+  border-radius: 50%;
+  font-size: 18px;
+  color: #3e2c1c; /* dark icon color */
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: #151514; /* light brown hover */
+  color: #fff;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px 10%;
+  background: #1d1b1b; /* very light cream */
+  font-size: 14px;
+  color: #F9F8F6; /* dark brown text */
+}

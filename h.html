@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Slider</title>
+<link rel="stylesheet" href="./CSS/room slider.css">
+</head>
+<body>
+
+<div class="gallery-wrapper">
+
+<button class="gallery-btn left">❮</button>
+
+<div class="hotel-gallery" id="slider">
+
+<!-- 9 cards -->
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>3 Nights</span><span>$250</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>3 Nights</span><span>$300</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>2 Nights</span><span>$220</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>3 Nights</span><span>$270</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>4 Nights</span><span>$350</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>2 Nights</span><span>$210</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>3 Nights</span><span>$290</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>5 Nights</span><span>$420</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+<div class="gallery-card"><img src="./images/hotel room 1.png"><div class="gallery-labels"><span>2 Nights</span><span>$230</span></div><div class="gallery-overlay"><h3>Explore</h3><div class="gallery-buttons"><a href="#" class="book-btn">Book Now</a><a href="#" class="view-btn">View Room</a></div></div></div>
+
+</div>
+
+<button class="gallery-btn right">❯</button>
+</div>
+
+<script>
+const slider = document.getElementById("slider");
+const cards = document.querySelectorAll(".gallery-card");
+
+let index = 0;
+let cardWidth = 300;
+
+function moveSlider(){
+index++;
+if(index >= cards.length){
+index = 0;
+}
+slider.style.transform = `translateX(-${index * cardWidth}px)`;
+}
+
+setInterval(moveSlider, 3500);
+
+document.querySelector(".right").onclick = () => { moveSlider(); };
+document.querySelector(".left").onclick = () => {
+index--;
+if(index < 0){ index = cards.length -1; }
+slider.style.transform = `translateX(-${index * cardWidth}px)`;
+};
+</script>
+
+</body>
+</html>

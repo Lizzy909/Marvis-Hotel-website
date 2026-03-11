@@ -1,0 +1,103 @@
+
+
+  .section__eko-dining {
+  padding: 80px 10%;
+  background: #C9B59C;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.section__header h2 {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.divider {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 60px;
+}
+
+.divider span {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #6E5034, #d5ced2);
+  border-radius: 2px;
+}
+
+.dining-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.dining-card {
+  background: #e5e0dc;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dining-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(78, 77, 77, 0.3);
+}
+
+.card-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.dining-card:hover .card-img img {
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: right;
+  padding: 15px;
+  background: linear-gradient(0deg, rgba(75, 74, 74, 0.7), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dining-card:hover .overlay {
+  opacity: 1;
+}
+
+.read-more {
+  color: hsl(0, 0%, 100%);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #a8844c;
+}
+
+.card-content p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #0d0202;
+}
+

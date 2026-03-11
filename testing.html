@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvis Hotel Layout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* ===== BODY ===== */
+body {
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+    overflow-x:hidden;
+}
+
+/* ===== TOP NAVBAR ===== */
+.hotel-navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:15px 40px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(8px);
+    z-index:1100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.hotel-navbar .logo{
+    font-size:24px;
+    font-weight:700;
+    color:white;
+}
+
+.hotel-navbar .nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+    max-height:80px;
+    overflow-y:auto;
+}
+
+.hotel-navbar .nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.hotel-navbar .nav-links a:hover{
+    color:#c8a483;
+}
+
+.hotel-navbar .nav-btn{
+    background:#c8a483;
+    padding:8px 20px;
+    border-radius:25px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.hotel-navbar .nav-btn:hover{
+    background:#b18d6e;
+}
+
+/* Scrollbar for top navbar links */
+.hotel-navbar .nav-links::-webkit-scrollbar{
+    width:5px;
+}
+.hotel-navbar .nav-links::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,#c8a483,#a57f5c);
+    border-radius:10px;
+}
+
+/* Hamburger */
+.hotel-navbar .menu-btn{
+    display:none;
+    flex-direction:column;
+    gap:4px;
+    cursor:pointer;
+}
+.hotel-navbar .menu-btn span{
+    width:25px;
+    height:3px;
+    background:white;
+    display:block;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:280px;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:25px;
+    background:linear-gradient(180deg,#111,#1b1b1b);
+    color:white;
+    transition:0.4s;
+    overflow-y:auto;
+    z-index:1050;
+}
+
+/* LOGO */
+.sidebar .logo{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+/* NAV LINKS */
+.sidebar .nav-link{
+    color:#bbb;
+    padding:12px 15px;
+    margin:8px 0;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:0.3s;
+}
+
+.sidebar .nav-link:hover{
+    background:rgba(255,255,255,0.05);
+    color:#fff;
+    transform:translateX(8px);
+}
+
+.sidebar .nav-link.active{
+    background:linear-gradient(90deg,#c8a483,#8f6a4d);
+    color:white;
+    box-shadow:0 5px 20px rgba(200,164,131,0.4);
+}
+
+.sidebar svg{
+    transition:0.3s;
+}
+
+.sidebar .nav-link:hover svg{
+    transform:scale(1.2);
+}
+
+/* COLLAPSED */
+.sidebar.collapsed{
+    width:90px;
+}
+.sidebar.collapsed span,
+.sidebar.collapsed strong{
+    display:none;
+}
+.sidebar.collapsed .nav-link{
+    justify-content:center;
+}
+
+/* TOGGLE BUTTON */
+.toggle-btn{
+    position:absolute;
+    top:20px;
+    right:-15px;
+    background:#c8a483;
+    border:none;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section{
+    margin-left:280px; /* beside sidebar */
+    margin-top:70px; /* below navbar */
+    width:calc(100% - 280px);
+    height:calc(100vh - 70px);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-section img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.hero-section .hero-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero-section .hero-text h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero-section .hero-text h5{
+    font-size:22px;
+}
+
+/* Scrollbar if needed (optional) */
+.hero-section::-webkit-scrollbar{
+    width:8px;
+}
+.hero-section::-webkit-scrollbar-track{
+    background:#eee;
+    border-radius:10px;
+}
+.hero-section::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,#c8a483,#a57f5c);
+    border-radius:10px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:900px){
+    .hotel-navbar .nav-links{
+        position:absolute;
+        top:60px;
+        left:0;
+        width:100%;
+        background:rgba(0,0,0,0.95);
+        flex-direction:column;
+        align-items:flex-start;
+        max-height:0;
+        overflow-y:auto;
+        transition:0.4s;
+        padding:10px 20px;
+        z-index:1200;
+    }
+    .hotel-navbar .nav-links.show{
+        max-height:400px;
+    }
+    .hotel-navbar .nav-links a{
+        width:100%;
+        padding:10px 0;
+        border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+    .hotel-navbar .nav-btn{
+        display:none;
+    }
+    .hotel-navbar .menu-btn{
+        display:flex;
+    }
+
+    .sidebar{
+        position:absolute;
+        top:120px;
+        left:0;
+        height:auto;
+        width:220px;
+    }
+
+    .hero-section{
+        margin-left:0;
+        margin-top:120px;
+        width:100%;
+        height:calc(100vh - 120px);
+    }
+
+    .hero-section .hero-text h1{
+        font-size:36px;
+    }
+
+    .hero-section .hero-text h5{
+        font-size:18px;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- TOP NAVBAR -->
+<nav class="hotel-navbar">
+    <div class="logo">Marvis Hotel</div>
+
+    <ul class="nav-links" id="topNavLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Rooms</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Offers</a></li>
+    </ul>
+
+    <a href="#" class="nav-btn">Book Now</a>
+
+    <div class="menu-btn" onclick="toggleTopMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<button class="toggle-btn" onclick="toggleSidebar()">≡</button>
+<div class="logo">Marvis Hotel</div>
+<ul class="nav nav-pills flex-column mb-auto">
+<li><a href="#" class="nav-link active"><svg width="16" height="16"><use xlink:href="#home"/></svg><span>Home</span></a></li>
+<li><a href="#" class="nav-link"><svg width="16" height="16"><use xlink:href="#speedometer2"/></svg><span>Dashboard</span></a></li>
+<li><a href="#" class="nav-link"><svg width="16" height="16"><use xlink:href="#table"/></svg><span>Orders</span></a></li>
+<li><a href="#" class="nav-link"><svg width="16" height="16"><use xlink:href="#grid"/></svg><span>Products</span></a></li>
+<li><a href="#" class="nav-link"><svg width="16" height="16"><use xlink:href="#people-circle"/></svg><span>Customers</span></a></li>
+</ul>
+<hr>
+<div class="dropdown">
+<a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+<img src="https://github.com/mdo.png" width="32" height="32" class="rounded-circle me-2">
+<strong>Admin</strong>
+</a>
+<ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+<li><a class="dropdown-item" href="#">New project...</a></li>
+<li><a class="dropdown-item" href="#">Settings</a></li>
+<li><a class="dropdown-item" href="#">Profile</a></li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item" href="#">Sign out</a></li>
+</ul>
+</div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <img src="./images/Hero section.png" alt="Hero Image">
+    <div class="hero-text">
+        <h1>Welcome to Marvis <br> Hotel & Resort</h1>
+        <h5>Modern Luxury and Timeless Living</h5>
+    </div>
+</div>
+
+<!-- SVG ICONS -->
+<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+<symbol id="home" viewBox="0 0 16 16"><path fill="currentColor" d="M8 3l6 5v7H2V8l6-5z"/></symbol>
+<symbol id="speedometer2" viewBox="0 0 16 16"><path fill="currentColor" d="M8 4a5 5 0 1 0 5 5H8V4z"/></symbol>
+<symbol id="table" viewBox="0 0 16 16"><rect width="16" height="16" fill="currentColor"/></symbol>
+<symbol id="grid" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" fill="currentColor"/><rect x="9" y="1" width="6" height="6" fill="currentColor"/><rect x="1" y="9" width="6" height="6" fill="currentColor"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></symbol>
+<symbol id="people-circle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/></symbol>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* SIDEBAR COLLAPSE */
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("collapsed");
+}
+
+/* ACTIVE MENU SIDEBAR */
+const links=document.querySelectorAll(".sidebar .nav-link");
+links.forEach(link=>{
+    link.addEventListener("click",function(){
+        links.forEach(l=>l.classList.remove("active"));
+        this.classList.add("active");
+    });
+});
+
+/* TOP NAVBAR TOGGLE */
+function toggleTopMenu(){
+    document.getElementById("topNavLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

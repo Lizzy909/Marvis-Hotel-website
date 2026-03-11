@@ -1,0 +1,186 @@
+/* Section wrapper */
+.room-section{
+  display:flex;
+  gap:50px; /* space between card and extra text */
+  align-items:flex-start;
+  flex-wrap:wrap; /* allows wrapping on smaller screens */
+  margin:40px 20px;
+  font-family:'Arial',sans-serif;
+}
+
+/* Room card */
+.room-card{
+  display:flex;
+  gap:30px; /* space between image and card content */
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,0.18);
+  transition:transform .5s ease, box-shadow .5s ease;
+  background:white;
+  cursor:pointer;
+  padding:40px 20px;
+  min-height:280px;
+  flex:0 0 600px; /* keeps card wide and intact */
+}
+
+/* Image inside card */
+.room-image{
+  flex:0 0 280px; /* fixed width for image */
+  overflow:hidden;
+  border-radius:20px;
+  height:280px; /* fixed height */
+}
+
+.room-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+  transition:transform .6s ease;
+}
+
+/* Room content inside card */
+.room-content{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+}
+
+.room-content h3{
+  font-size:26px;
+  margin-bottom:10px;
+  color:#2c2c2c;
+  position:relative;
+}
+
+.room-content h3::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:70px;
+  height:4px;
+  background:linear-gradient(90deg,#c59d5f,#a8844c);
+  border-radius:2px;
+}
+
+.room-content p{
+  font-size:15px;
+  color:#555;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+/* Buttons inside card */
+.room-buttons{
+  display:flex;
+  gap:12px;
+  margin-top:auto; /* keep buttons at bottom of content */
+}
+
+.btn-book{
+  padding:10px 20px; 
+  border-radius:30px;
+  text-decoration:none;
+  background:#c59d5f;
+  color:white;
+  font-weight:600;
+  transition:.3s ease;
+  font-size:14px;
+}
+
+.btn-book:hover{
+  background:#a8844c;
+  transform:scale(1.05);
+}
+
+/* Hover effect for card */
+.room-card:hover{
+  transform:translateX(8px) scale(1.02);
+  box-shadow:0 28px 70px rgba(0,0,0,0.28);
+}
+
+.room-card:hover .room-image img{
+  transform:scale(1.08);
+}
+
+/* Extra text on the right of the card */
+.room-extra-text{
+  flex:1; /* take remaining space */
+  max-width:500px; /* optional max width */
+  font-size:16px;
+  margin-top: 40px;
+  line-height:2.2;
+  color:#555;
+}
+
+/* Header styling */
+.pricing-header h1{
+  font-size:40px;
+  font-weight:700;
+  margin-bottom:50px;
+  color:#2c2c2c;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  width:100%;
+}
+
+/* Responsive adjustments */
+@media(max-width:1100px){
+  .room-section{
+    flex-direction:column;
+    gap:30px;
+  }
+
+  .room-card, .room-extra-text{
+    flex:1 1 100%;
+    max-width:100%;
+  }
+
+  .room-extra-text{
+    margin-top:20px;
+  }
+}
+
+@media(max-width:600px){
+  .room-card{
+    flex-direction:column;
+    padding:30px 20px;
+  }
+
+  .room-image{
+    width:100%;
+    height:200px;
+  }
+
+  .room-content h3{
+    font-size:24px;
+  }
+
+  .btn-book{
+    padding:5px ;
+    font-size:14px;
+  }
+}
+
+
+.btn-book{
+  padding:6px 16px; /* slightly more horizontal space */
+  border-radius:25px; 
+  text-decoration:none;
+  background:transparent; 
+  color:#c59d5f;
+  font-weight:600;
+  font-size:13px;
+  border:2px solid #c59d5f;
+  white-space:nowrap; /* forces text to stay on a single line */
+  text-align:center;
+  transition: all 0.3s ease;
+}
+
+.btn-book:hover{
+  background:#c59d5f;
+  color:white;
+  transform:scale(1.03);
+  border-color:#c59d5f;
+}

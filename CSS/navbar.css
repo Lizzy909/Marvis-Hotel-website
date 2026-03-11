@@ -1,0 +1,119 @@
+/* NAVBAR */
+
+.hotel-navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 60px;
+    z-index:1000;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(8px);
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* LOGO */
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:white;
+}
+
+/* LINKS */
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#c8a483;
+}
+
+/* BUTTON */
+
+.nav-btn{
+    background:#c8a483;
+    padding:10px 24px;
+    border-radius:25px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.nav-btn:hover{
+    background:#b18d6e;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px){
+
+.hotel-navbar{
+    padding:20px 30px;
+}
+
+.nav-links{
+    gap:20px;
+}
+
+.nav-btn{
+    padding:8px 18px;
+    font-size:14px;
+}
+
+}
+
+@media (max-width: 768px){
+
+.nav-container{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.nav-btn{
+    padding:8px 16px;
+}
+
+}
+
+@media (max-width: 480px){
+
+.logo{
+    font-size:20px;
+}
+
+.nav-links{
+    gap:10px;
+}
+
+.nav-links a{
+    font-size:14px;
+}
+
+.nav-btn{
+    padding:6px 14px;
+    font-size:13px;
+}
+
+}
